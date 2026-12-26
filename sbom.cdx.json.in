@@ -1,0 +1,78 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "@SBOM_TIMESTAMP@",
+    "component": {
+      "type": "application",
+      "bom-ref": "lemonade-manager",
+      "name": "lemonade-manager",
+      "version": "@PROJECT_VERSION@"
+    },
+    "properties": [
+      { "name": "build:system", "value": "@CMAKE_SYSTEM_NAME@" },
+      { "name": "build:compiler", "value": "@CMAKE_C_COMPILER_ID@ @CMAKE_C_COMPILER_VERSION@" }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lvgl",
+      "name": "lvgl",
+      "version": "@LVGL_VERSION@",
+      "description": "Statically linked",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "@LVGL_PURL@",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "@LVGL_URL@",
+          "hashes": [{ "alg": "SHA-256", "content": "@LVGL_SHA256@" }]
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "font-montserrat",
+      "name": "Montserrat",
+      "description": "Font data included in LVGL",
+      "licenses": [{ "license": { "id": "OFL-1.1" } }]
+    },
+    {
+      "type": "data",
+      "bom-ref": "font-awesome",
+      "name": "Font Awesome Free",
+      "description": "Icon font data included in LVGL",
+      "licenses": [{ "license": { "id": "OFL-1.1" } }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "stb-truetype",
+      "name": "stb_truetype",
+      "version": "1.26htcw",
+      "description": "Font renderer included in LVGL (modified fork)",
+      "licenses": [{ "expression": "MIT OR Unlicense" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "stb-rect-pack",
+      "name": "stb_rect_pack",
+      "version": "1.01",
+      "description": "Used by stb_truetype, included in LVGL",
+      "licenses": [{ "expression": "MIT OR Unlicense" }]
+    },
+    {
+      "type": "library",
+      "bom-ref": "bezier-easing",
+      "name": "bezier-easing",
+      "description": "Animation curve code adapted in LVGL (src/misc/lv_math.c)",
+      "licenses": [{ "license": { "id": "MIT" } }]
+    }@SBOM_SYSTEM_COMPONENT@
+  ],
+  "dependencies": [
+    { "ref": "lemonade-manager", "dependsOn": ["lvgl"@SBOM_APP_REF@] },
+    { "ref": "lvgl", "dependsOn": ["font-montserrat", "font-awesome", "stb-truetype", "bezier-easing"@SBOM_LVGL_REF@] },
+    { "ref": "stb-truetype", "dependsOn": ["stb-rect-pack"] }
+  ]
+}
