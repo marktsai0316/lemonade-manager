@@ -6,6 +6,10 @@
 
 *畫面使用測試用的模擬伺服器。*
 
+## 下載
+
+Windows 10/11（64 位元）可從 [Releases](https://github.com/marktsai0316/lemonade-manager/releases) 下載，解壓縮後執行 `lemonade_manager.exe`，不需要安裝。程式沒有數位簽章，第一次執行時 Windows 可能會顯示警告。Linux 請自行編譯。
+
 ## 介面
 
 左側是伺服器清單，可依名稱或位址搜尋，並依連線狀態篩選；右側是所選伺服器的儀表板：
@@ -101,9 +105,9 @@ python tools/fake_servers.py
 
 - LVGL 的版本、授權和下載雜湊值
 - LVGL 內含且這次有用到的字型和程式碼
-- 執行時需要的程式庫：Windows 的 Visual C++ 執行階段，或 Linux 的 SDL2
+- 平台的程式庫：Windows 的 Visual C++ 執行階段（已編入程式），或 Linux 的 SDL2（要另外安裝）
 
-系統本身的 DLL、C 程式庫和中文字型不在清單中。其他電腦若缺少 `VCRUNTIME140.dll`，要先安裝 [Visual C++ 可轉散發套件](https://aka.ms/vs/17/release/vc_redist.x64.exe)。
+系統本身的 DLL、Linux 的 C 程式庫和中文字型不在清單中。
 
 ## 限制
 
@@ -129,8 +133,9 @@ python tools/fake_servers.py
 | `src/scan_cli.c` | 文字模式 |
 | `tests/` | 解析、連線與金鑰測試 |
 | `sbom.cdx.json.in` | SBOM 範本 |
+| `THIRD-PARTY-NOTICES.txt` | 第三方元件的授權全文 |
 | `docs/dashboard.png` | README 的畫面截圖 |
 
 ## 授權
 
-本專案採用 [MIT 授權](LICENSE)。使用到的第三方元件各有自己的授權，見 [SBOM](#sbom)。
+本專案採用 [MIT 授權](LICENSE)。使用到的第三方元件各有自己的授權，全文見 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。

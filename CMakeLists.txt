@@ -3,6 +3,10 @@ project(lemonade_manager VERSION 0.1.0 LANGUAGES C CXX)
 
 option(BUILD_GUI "Build the LVGL window (downloads LVGL)" ON)
 
+# Include the Visual C++ runtime, so the program runs without installing it
+set(CMAKE_POLICY_DEFAULT_CMP0091 NEW) # also in LVGL
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -67,7 +71,7 @@ if(BUILD_GUI)
       \"type\": \"library\",
       \"bom-ref\": \"vcruntime\",
       \"name\": \"Microsoft Visual C++ Runtime\",
-      \"description\": \"VCRUNTIME140.dll, dynamically linked, not included; the installed version is used\",
+      \"description\": \"Statically linked; version of the compiler in build:compiler\",
       \"licenses\": [{ \"license\": { \"name\": \"Microsoft Software License Terms\" } }]
     }")
   else()
