@@ -8,7 +8,8 @@
       "type": "application",
       "bom-ref": "lemonade-manager",
       "name": "lemonade-manager",
-      "version": "@PROJECT_VERSION@"
+      "version": "@PROJECT_VERSION@",
+      "licenses": [{ "license": { "id": "MIT" } }]
     },
     "properties": [
       { "name": "build:system", "value": "@CMAKE_SYSTEM_NAME@" },

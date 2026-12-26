@@ -130,3 +130,7 @@ python tools/fake_servers.py
 | `tests/` | 解析、連線與金鑰測試 |
 | `sbom.cdx.json.in` | SBOM 範本 |
 | `docs/dashboard.png` | README 的畫面截圖 |
+
+## 授權
+
+本專案採用 [MIT 授權](LICENSE)。使用到的第三方元件各有自己的授權，見 [SBOM](#sbom)。
