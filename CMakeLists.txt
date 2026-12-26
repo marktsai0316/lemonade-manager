@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(lemonade_manager VERSION 0.1.1 LANGUAGES C CXX)
+project(lemonade_manager VERSION 0.2.0 LANGUAGES C CXX)
 
 option(BUILD_GUI "Build the LVGL window (downloads LVGL)" ON)
 
@@ -27,6 +27,8 @@ target_include_directories(scanner PUBLIC src)
 use_warnings(scanner)
 if(WIN32)
   target_link_libraries(scanner PUBLIC ws2_32 advapi32)
+else()
+  target_link_libraries(scanner PUBLIC ${CMAKE_DL_LIBS})
 endif()
 
 add_executable(scan_cli src/scan_cli.c)
@@ -79,6 +81,7 @@ if(BUILD_GUI)
     find_package(Threads REQUIRED)
     target_link_libraries(lvgl PUBLIC SDL2::SDL2 Threads::Threads m)
     set(SBOM_LVGL_REF ", \"sdl2\"")
+    set(SBOM_APP_REF ", \"libsecret\"")
     set(SBOM_SYSTEM_COMPONENT ",
     {
       \"type\": \"library\",
@@ -88,6 +91,14 @@ if(BUILD_GUI)
       \"description\": \"System library, dynamically linked\",
       \"licenses\": [{ \"license\": { \"id\": \"Zlib\" } }],
       \"purl\": \"pkg:github/libsdl-org/SDL@release-${SDL2_VERSION}\"
+    },
+    {
+      \"type\": \"library\",
+      \"bom-ref\": \"libsecret\",
+      \"name\": \"libsecret\",
+      \"description\": \"System library, loaded at run time if installed, to save API keys\",
+      \"scope\": \"optional\",
+      \"licenses\": [{ \"license\": { \"id\": \"LGPL-2.1-or-later\" } }]
     }")
   endif()
 

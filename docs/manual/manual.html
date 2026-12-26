@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
     <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 13a9 9 0 0 1 12 0"/><circle cx="12" cy="17.6" r="1.6" fill="#1a2230" stroke="none"/></svg></div>
     <h1>Lemonade Manager<span>使用手冊</span></h1>
     <p>尋找區域網路中的 Lemonade 伺服器，在一個畫面看清楚每台的狀態。</p>
-    <p class="meta">適用版本 0.1.1，Windows 與 Linux<br>2026 年 12 月 27 日</p>
+    <p class="meta">適用版本 0.2.0，Windows 與 Linux<br>2026 年 12 月 27 日</p>
   </div>
   <img src="{{dashboard}}" alt="">
 </div></header>
@@ -194,14 +194,14 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <div class="note"><p><b>出現 Windows 警告時</b></p><p>程式沒有數位簽章，第一次執行可能會被 SmartScreen 擋下。先確認檔案來自上面的下載頁，再按「其他資訊」和「仍要執行」。</p></div>
 <h3>Linux</h3>
 <p>以 Ubuntu 為例，先安裝 SDL2 和中文字型：</p>
-<div class="cmd"><pre><code>sudo apt install libsdl2-2.0-0 fonts-noto-cjk</code></pre></div>
+<div class="cmd"><pre><code>sudo apt install libsdl2-2.0-0 fonts-noto-cjk libsecret-1-0</code></pre></div>
 <p>再解壓縮並執行：</p>
-<div class="cmd"><pre><code>tar xzf lemonade-manager-0.1.1-linux-x64.tar.gz
-./lemonade-manager-0.1.1-linux-x64/lemonade_manager</code></pre></div>
-<p>沒有中文字型時，介面會改用英文。</p>
+<div class="cmd"><pre><code>tar xzf lemonade-manager-0.2.0-linux-x64.tar.gz
+./lemonade-manager-0.2.0-linux-x64/lemonade_manager</code></pre></div>
+<p>沒有中文字型時，介面會改用英文。<code>libsecret-1-0</code> 只用來儲存 API 金鑰，可以不裝。</p>
 <h3>核對下載檔案（選用）</h3>
 <p>想確認檔案完整，可以計算 SHA-256，再和下載頁的 <code>SHA256SUMS.txt</code> 比對。</p>
-<div class="cmd"><small>Windows PowerShell</small><pre><code>Get-FileHash .\lemonade-manager-0.1.1-windows-x64.zip</code></pre></div>
+<div class="cmd"><small>Windows PowerShell</small><pre><code>Get-FileHash .\lemonade-manager-0.2.0-windows-x64.zip</code></pre></div>
 <h3>移除</h3>
 <p>刪除解壓縮的資料夾即可。如果儲存過 API 金鑰，請先在程式裡按<span class="ui">「清除」</span>，見<a href="#key">第 6 章</a>。</p>
 </section>
@@ -281,18 +281,18 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <ol class="steps">
 <li><p>選取伺服器，先確認畫面上的<b>位址</b>是正確的主機。</p></li>
 <li><p>按<span class="ui">「貼上」</span>，或在輸入框按 <kbd>Ctrl</kbd> + <kbd>V</kbd>。</p></li>
-<li><p>需要下次自動使用時，勾選<span class="ui">「記住金鑰」</span>（僅 Windows）。</p></li>
+<li><p>需要下次自動使用時，勾選<span class="ui">「記住金鑰」</span>（Linux 需要金鑰圈）。</p></li>
 <li><p>按<span class="ui">「連線」</span>或 <kbd>Enter</kbd>。</p></li>
 </ol>
 <figure class="small"><div class="shot crop"><img src="{{key-empty}}" style="aspect-ratio:1280/481" alt="要求輸入 API 金鑰的畫面"></div><figcaption>金鑰錯誤時會顯示「伺服器不接受這組金鑰」，也不會儲存。</figcaption></figure>
 <h3>金鑰存在哪裡</h3>
 <div class="table"><table><thead><tr><th>選擇</th><th>保存位置</th><th>何時清除</th></tr></thead><tbody>
 <tr><td>沒有勾選</td><td>只在記憶體</td><td>選擇其他伺服器、伺服器離線或關閉程式時</td></tr>
-<tr><td>勾選「記住金鑰」</td><td>Windows 認證管理員，由 Windows 加密</td><td>按「清除」時</td></tr>
+<tr><td>勾選「記住金鑰」</td><td>Windows 認證管理員，或 Linux 金鑰圈</td><td>按「清除」時</td></tr>
 </tbody></table></div>
 <p>已儲存的金鑰只會在伺服器要求時送出，而且位址和名稱都要與儲存時相同。如果名稱不同，程式會提醒你，不會自動送出。</p>
 <h3>清除金鑰</h3>
-<p>在<span class="ui">「伺服器資訊」</span>的 API 金鑰旁按<span class="ui">「清除」</span>。也可以開啟 Windows 的認證管理員，在「Windows 認證」中刪除名稱以 <code>LemonadeManager:</code> 開頭的項目。</p>
+<p>在<span class="ui">「伺服器資訊」</span>的 API 金鑰旁按<span class="ui">「清除」</span>。也可以在 Windows 認證管理員，或 Linux 的「密碼和金鑰」中，刪除名稱以 <code>LemonadeManager:</code> 開頭的項目。</p>
 <div class="note warn"><p><b>保護你的金鑰</b></p><p>連線使用未加密的 HTTP，而且其他裝置可以冒用伺服器的名稱和位址。請只在信任的網路輸入金鑰，也不要把金鑰貼到聊天或截圖中。</p></div>
 </section>
 
@@ -341,6 +341,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <tr><td>無法讀取伺服器資訊，正在重試</td><td>稍等幾秒。如果持續出現，請確認 Lemonade 是否正常執行。</td></tr>
 <tr><td>無法搜尋伺服器</td><td>UDP 13305 可能被其他程式占用。關閉其他掃描工具後，再重新開啟程式。</td></tr>
 </tbody></table></div>
+<h3>Linux 沒有「記住金鑰」</h3>
+<p>程式找不到金鑰圈。請安裝 <code>libsecret-1-0</code>，並在有 GNOME Keyring 或 KWallet 的桌面執行。沒有桌面的主機和 WSL 通常沒有金鑰圈，每次都要輸入金鑰。</p>
 <h3>Linux 顯示英文或方框</h3>
 <p>系統缺少中文字型。安裝後重新開啟程式：</p>
 <div class="cmd"><pre><code>sudo apt install fonts-noto-cjk</code></pre></div>

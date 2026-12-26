@@ -37,6 +37,9 @@ int main(void)
     CHECK(keystore_save(address, "", "second")); /* replaces the first one */
     CHECK(keystore_load(address, name, sizeof(name), key, sizeof(key)));
     CHECK(name[0] == '\0' && strcmp(key, "second") == 0);
+    CHECK(keystore_save(address, "two\nlines", "third"));
+    CHECK(keystore_load(address, name, sizeof(name), key, sizeof(key)));
+    CHECK(strcmp(name, "two\nlines") == 0 && strcmp(key, "third") == 0);
     CHECK(!keystore_load("test.invalid:2", name, sizeof(name), key, sizeof(key)));
 
     CHECK(keystore_delete(address));

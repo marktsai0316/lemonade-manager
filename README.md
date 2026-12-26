@@ -18,8 +18,10 @@
 - **Linux（x86-64，glibc 2.34 以上）**：先安裝 SDL2，再執行 `./lemonade_manager`。顯示中文需要中文字型。以 Ubuntu 為例：
 
 ```bash
-sudo apt install libsdl2-2.0-0 fonts-noto-cjk
+sudo apt install libsdl2-2.0-0 fonts-noto-cjk libsecret-1-0
 ```
+
+  `libsecret-1-0` 只用來儲存 API 金鑰，可以不裝。
 
 ## 介面
 
@@ -41,16 +43,16 @@ sudo apt install libsdl2-2.0-0 fonts-noto-cjk
 伺服器設了 `LEMONADE_API_KEY` 時，儀表板會要求輸入金鑰，可用「貼上」按鈕或 Ctrl+V。
 
 - **預設不儲存**：金鑰只放在記憶體，選擇其他伺服器、伺服器離線或關閉程式後就會忘記。
-- **勾選「記住金鑰」**：伺服器接受金鑰後，才會存進 Windows 認證管理員，由 Windows 加密並綁定你的使用者帳號。程式不會把金鑰寫進自己的檔案或紀錄。
+- **勾選「記住金鑰」**：伺服器接受金鑰後，才會存進系統的加密儲存區：Windows 是認證管理員，Linux 是桌面的金鑰圈（GNOME Keyring 或 KWallet）。程式不會把金鑰寫進自己的檔案或紀錄。
 - **何時送出**：只有伺服器要求金鑰，而且位址和主機名稱都與儲存時相同，才會自動送出。
-- **刪除**：按「伺服器資訊」裡的「清除」，或在 Windows 認證管理員刪除 `LemonadeManager:` 開頭的項目。
-- **Linux**：尚未支援儲存，每次都要輸入。
+- **刪除**：按「伺服器資訊」裡的「清除」，或在 Windows 認證管理員、Linux 的「密碼和金鑰」刪除 `LemonadeManager:` 開頭的項目。
+- **Linux 沒有金鑰圈時**：例如沒有桌面的主機或 WSL，不會顯示「記住金鑰」，每次都要輸入。金鑰圈鎖住時，桌面會要求解鎖，期間程式會暫停回應。
 
 請注意：
 
 - 連線是未加密的 HTTP，同網路的人可能看得到金鑰，請只在信任的網路使用。
 - 廣播沒有驗證，位址和名稱都可能被偽造，名稱檢查只能防止送錯，擋不住刻意的攻擊。輸入前請先確認位址。
-- 以你的帳號執行的其他程式，也能讀取 Windows 認證管理員中的金鑰。
+- 以你的帳號執行的其他程式，也能讀取認證管理員或已解鎖的金鑰圈中的金鑰。
 
 ## 運作方式
 
@@ -122,13 +124,13 @@ python tools/fake_servers.py
 
 - LVGL 的版本、授權和下載雜湊值
 - LVGL 內含且這次有用到的字型和程式碼
-- 平台的程式庫：Windows 的 Visual C++ 執行階段（已編入程式），或 Linux 的 SDL2（要另外安裝）
+- 平台的程式庫：Windows 的 Visual C++ 執行階段（已編入程式），或 Linux 的 SDL2（要另外安裝）和 libsecret（選用）
 
 系統本身的 DLL、Linux 的 C 程式庫和中文字型不在清單中。
 
 ## 限制
 
-- 只在 Windows 10 和 WSL 的 Ubuntu 26.04 上測試過，尚未在一般的 Linux 桌面或其他發行版驗證。
+- 只在 Windows 10 和 WSL 的 Ubuntu 26.04 上測試過，尚未在一般的 Linux 桌面或其他發行版驗證。金鑰圈只用 GNOME Keyring 測試過，還沒試過 KWallet 和解鎖視窗。
 - 找不到其他網段或 VLAN 的伺服器，也找不到關閉廣播（`broadcast=false`）的伺服器。
 - 接收端的防火牆要允許 UDP 13305 傳入。
 - WSL2 預設使用 NAT，通常收不到區域網路上其他電腦的廣播。
@@ -142,7 +144,7 @@ python tools/fake_servers.py
 |---|---|
 | `src/scanner.c` | 掃描核心，不依賴 LVGL |
 | `src/info.c` | 查詢版本、模型、效能與硬體 |
-| `src/keystore.c` | 儲存 API 金鑰（Windows 認證管理員） |
+| `src/keystore.c` | 儲存 API 金鑰（Windows 認證管理員、Linux 金鑰圈） |
 | `src/json.c`、`src/net.c` | 共用的 JSON 解析與連線功能 |
 | `src/ui.c` | LVGL 介面 |
 | `src/platform.c` | 視窗、剪貼簿和開啟網址：Windows 用 Win32，Linux 用 SDL2 |

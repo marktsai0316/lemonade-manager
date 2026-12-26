@@ -1,11 +1,12 @@
 /* Saves API keys in the system's protected storage: Windows Credential Manager.
- * Linux has no implementation yet, so keys cannot be saved there. */
+ * or, on Linux, the keyring of the desktop (Secret Service). */
 #ifndef KEYSTORE_H
 #define KEYSTORE_H
 
 #include <stdbool.h>
 #include <stddef.h>
 
+/* False on Linux without libsecret or a running keyring. The first call may take a moment. */
 bool keystore_available(void);
 
 /* address: "IP:port". server_name: the name the server had when the key was entered. */

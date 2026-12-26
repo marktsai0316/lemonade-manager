@@ -385,6 +385,13 @@ static struct {
 } board;
 
 /* API key */
+#ifdef _WIN32
+#define KEY_REMEMBER T("Remember in Windows Credential Manager", "記住金鑰（存在 Windows 認證管理員）")
+#define KEY_SAVED T("Saved in Windows Credential Manager", "已儲存在 Windows 認證管理員")
+#else
+#define KEY_REMEMBER T("Remember in the system keyring", "記住金鑰（存在系統金鑰圈）")
+#define KEY_SAVED T("Saved in the system keyring", "已儲存在系統金鑰圈")
+#endif
 static struct {
     lv_obj_t *form, *message, *input, *remember, *status, *clear;
     bool save_when_accepted, saved, save_failed;
@@ -507,7 +514,7 @@ static void on_clear_key(lv_event_t *event)
 static void show_key_status(void)
 {
     const char *status = "-";
-    if (key.saved) status = T("Saved in Windows Credential Manager", "已儲存在 Windows 認證管理員");
+    if (key.saved) status = KEY_SAVED;
     else if (key.save_failed) status = T("In use, but could not be saved", "使用中，但無法儲存");
     else if (info.key[0]) status = T("In use, not saved", "使用中，未儲存");
     else if (info.state == INFO_READY) status = T("Not required", "不需要");
@@ -1157,7 +1164,7 @@ static void create_key_form(lv_obj_t *parent)
 
     key.remember = lv_checkbox_create(form);
     lv_obj_remove_style_all(key.remember);
-    lv_checkbox_set_text(key.remember, T("Remember in Windows Credential Manager", "記住金鑰（存在 Windows 認證管理員）"));
+    lv_checkbox_set_text(key.remember, KEY_REMEMBER);
     lv_obj_set_style_pad_column(key.remember, 8, 0);
     lv_obj_add_style(key.remember, &styles.check, LV_PART_INDICATOR);
     lv_obj_add_style(key.remember, &styles.check_on, LV_PART_INDICATOR | LV_STATE_CHECKED);
