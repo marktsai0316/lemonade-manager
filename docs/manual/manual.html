@@ -100,7 +100,6 @@ td:first-child{font-weight:700;min-width:8.5em}
 .steps p{margin-bottom:6px}
 .pill{display:inline-block;border-radius:99px;padding:1px 12px;font-size:14.5px;font-weight:700;white-space:nowrap}
 .pill.ok{background:var(--good-bg);color:var(--good)} .pill.no{background:var(--warn-bg);color:var(--warn)}
-footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font-size:14.5px}
 
 @media screen and (max-width:900px){
   .cover-in{grid-template-columns:1fr;padding:40px 20px;gap:28px}
@@ -138,7 +137,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
   .cmd small,figcaption,.legend li,table{font-size:9.6pt} th{font-size:9pt} .pill{font-size:9pt}
   .legend{gap:3mm 9mm} .pin{width:6mm;font-size:9pt;box-shadow:0 0 0 .7mm #10151dcc}
   .table{overflow:visible} thead{display:table-header-group}
-  p{orphans:3;widows:3;margin-bottom:2.4mm;max-width:none} ul{max-width:none} footer{font-size:9pt;padding-top:3mm}
+  p{orphans:3;widows:3;margin-bottom:2.4mm;max-width:none} ul{max-width:none}
   section>h2{margin-bottom:4mm} figure{margin:4mm 0} .small{width:60%} .pair figure{margin:2mm 0} .pair{max-width:88%}
   .cmd{margin:1.6mm 0 3.2mm} .note{padding:3mm 5mm;margin:3.5mm 0 4mm} .table{margin:2mm 0 4mm}
   th,td{padding-top:1.9mm;padding-bottom:1.9mm} li{margin:.6mm 0} ul{margin-bottom:3mm}
@@ -184,14 +183,14 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 </section>
 
 <section id="install"><h2>安裝</h2>
-<p>從 <a href="https://github.com/marktsai0316/lemonade-manager/releases/latest">GitHub Releases</a> 下載壓縮檔，解壓縮後就能執行，不需要安裝程式。</p>
+<p>程式以壓縮檔提供，解壓縮後就能執行，不需要安裝程式。</p>
 <h3>Windows</h3>
 <ol class="steps">
-<li><p>下載檔名結尾是 <code>windows-x64.zip</code> 的檔案。</p></li>
+<li><p>找到檔名結尾是 <code>windows-x64.zip</code> 的檔案。</p></li>
 <li><p>在檔案上按右鍵，選擇<span class="ui">「解壓縮全部」</span>。</p></li>
 <li><p>開啟解壓縮後的資料夾，執行 <code>lemonade_manager.exe</code>。</p></li>
 </ol>
-<div class="note"><p><b>出現 Windows 警告時</b></p><p>程式沒有數位簽章，第一次執行可能會被 SmartScreen 擋下。先確認檔案來自上面的下載頁，再按「其他資訊」和「仍要執行」。</p></div>
+<div class="note"><p><b>出現 Windows 警告時</b></p><p>程式沒有數位簽章，第一次執行可能會被 SmartScreen 擋下。先確認檔案來源可信，再按「其他資訊」和「仍要執行」。</p></div>
 <h3>Linux</h3>
 <p>以 Ubuntu 為例，先安裝 SDL2 和中文字型：</p>
 <div class="cmd"><pre><code>sudo apt install libsdl2-2.0-0 fonts-noto-cjk libsecret-1-0</code></pre></div>
@@ -199,8 +198,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <div class="cmd"><pre><code>tar xzf lemonade-manager-0.2.0-linux-x64.tar.gz
 ./lemonade-manager-0.2.0-linux-x64/lemonade_manager</code></pre></div>
 <p>沒有中文字型時，介面會改用英文。<code>libsecret-1-0</code> 只用來儲存 API 金鑰，可以不裝。</p>
-<h3>核對下載檔案（選用）</h3>
-<p>想確認檔案完整，可以計算 SHA-256，再和下載頁的 <code>SHA256SUMS.txt</code> 比對。</p>
+<h3>核對檔案（選用）</h3>
+<p>想確認檔案完整，可以計算 SHA-256，再和隨程式提供的 <code>SHA256SUMS.txt</code> 比對。</p>
 <div class="cmd"><small>Windows PowerShell</small><pre><code>Get-FileHash .\lemonade-manager-0.2.0-windows-x64.zip</code></pre></div>
 <h3>移除</h3>
 <p>刪除解壓縮的資料夾即可。如果儲存過 API 金鑰，請先在程式裡按<span class="ui">「清除」</span>，見<a href="#key">第 6 章</a>。</p>
@@ -310,7 +309,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <li><p><b>取得金鑰。</b>執行下面的指令，再把金鑰輸入 Lemonade Manager：</p>
 <div class="cmd"><pre><code>[Environment]::GetEnvironmentVariable("LEMONADE_API_KEY", "Machine")</code></pre></div></li>
 </ol>
-<p>完成後，Lemonade Manager 中的狀態會變成<span class="pill ok">可連線</span>。Linux 主機的設定和更多說明，請看<a href="https://github.com/marktsai0316/lemonlearn/blob/main/lemonade-學習手冊.md">Lemonade 學習手冊</a>。</p>
+<p>完成後，Lemonade Manager 中的狀態會變成<span class="pill ok">可連線</span>。</p>
 <h3>恢復成只限本機</h3>
 <div class="cmd"><pre><code>lemonade config set host=localhost</code></pre></div>
 <p>再用系統管理員身分移除防火牆規則：</p>
@@ -347,7 +346,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 <p>系統缺少中文字型。安裝後重新開啟程式：</p>
 <div class="cmd"><pre><code>sudo apt install fonts-noto-cjk</code></pre></div>
 <h3>回報問題</h3>
-<p>到 <a href="https://github.com/marktsai0316/lemonade-manager/issues">GitHub Issues</a> 說明作業系統、版本和操作步驟。附上截圖前，請先遮住電腦名稱和 IP 位址。</p>
+<p>向提供程式的人說明作業系統、版本和操作步驟。附上截圖前，請先遮住電腦名稱和 IP 位址。</p>
 </section>
 
 <section id="ref"><h2>快速參考</h2>
@@ -376,7 +375,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font
 </div>
 <h3>授權</h3>
 <p>Lemonade Manager 採用 MIT 授權。第三方元件的授權全文和元件清單，請看壓縮檔中的 <code>THIRD-PARTY-NOTICES.txt</code> 和 <code>sbom.cdx.json</code>。這是獨立製作的工具，並非 Lemonade 官方產品。</p>
-<footer>原始碼與最新版本：<a href="https://github.com/marktsai0316/lemonade-manager">github.com/marktsai0316/lemonade-manager</a></footer>
 </section>
 </main></div>
 <script>
