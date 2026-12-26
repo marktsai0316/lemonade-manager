@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemonade Manager 使用手冊</title>
+<meta name="description" content="安裝、操作與疑難排解">
+<style>
+:root{
+  --paper:#fff; --soft:#f4f6f9; --ink:#1a2230; --quiet:#566173; --line:#dce1e9;
+  --lemon:#f5c518; --blue:#1d57cf; --navy:#10151d; --panel:#1a212b;
+  --good:#17713f; --good-bg:#e2f5e9; --warn:#93500a; --warn-bg:#fdf0db; --code:#eef1f6;
+  --sans:"Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif;
+  --mono:"Cascadia Mono",Consolas,Menlo,"Noto Sans Mono CJK TC",monospace;
+}
+@media screen and (prefers-color-scheme:dark){:root{
+  --paper:#10151d; --soft:#1a212b; --ink:#e8ecf2; --quiet:#a3adbc; --line:#2d3644;
+  --blue:#7ca6ff; --good:#7fd6a2; --good-bg:#163524; --warn:#f2b56b; --warn-bg:#3b2912; --code:#1f2733;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.85 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+
+/* cover */
+.cover{background:var(--navy);color:#fff;overflow:hidden}
+.cover-in{max-width:1360px;margin:auto;padding:64px 40px;display:grid;grid-template-columns:minmax(300px,4fr) 8fr;gap:48px;align-items:center}
+.mark{width:68px;height:68px;border-radius:15px;background:var(--lemon);display:grid;place-items:center}
+.mark svg{width:42px}
+.cover h1{font-size:clamp(38px,5vw,58px);line-height:1.15;font-weight:800;margin:28px 0 18px}
+.cover h1 span{display:block;color:var(--lemon)}
+.cover p{margin:0;color:#c3cbd8;max-width:25em}
+.cover .meta{margin:30px 0 0;font-size:14.5px;color:#98a3b4}
+.cover img{display:block;width:100%;border-radius:12px;box-shadow:0 0 0 1px #566277,0 0 90px #2f6be038}
+
+/* layout */
+.wrap{max-width:1180px;margin:auto;padding:0 40px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:64px}
+.toc{padding-top:52px}
+.toc nav{position:sticky;top:28px}
+.toc h2{font-size:14px;margin:0 0 10px;color:var(--quiet);font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc a{display:flex;gap:12px;padding:5px 0;color:var(--quiet);text-decoration:none;font-size:15px;line-height:1.6}
+.toc li{counter-increment:t}
+.toc a::before{content:counter(t);min-width:1.4em;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on span{box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--lemon) 55%,transparent)}
+.toc i{display:none}
+main{padding:44px 0 80px;counter-reset:c;min-width:0}
+section{counter-increment:c;padding-top:12px;margin-bottom:76px}
+section>h2{font-size:31px;line-height:1.35;font-weight:800;margin:0 0 18px;display:flex;gap:18px;align-items:center}
+section>h2::before{content:counter(c);flex:none;min-width:46px;height:46px;border-radius:10px;background:var(--lemon);color:#1a2230;display:grid;place-items:center;font-size:23px}
+h3{font-size:20px;line-height:1.5;font-weight:700;margin:38px 0 8px}
+p{margin:0 0 14px;max-width:43em}
+ul,ol.plain{padding-left:1.35em;margin:0 0 16px;max-width:42em}
+li{margin:4px 0}
+.lead{font-size:18.5px;color:var(--quiet)}
+b,strong{font-weight:700}
+.ui{font-weight:700;white-space:nowrap}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--code);border-radius:5px;padding:.13em .4em;overflow-wrap:anywhere}
+kbd{border:1px solid var(--line);border-bottom-width:2px}
+.cmd{position:relative;margin:10px 0 18px}
+.cmd pre{margin:0;background:var(--panel);color:#e8ecf2;border-radius:10px;padding:15px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 var(--mono)}
+.cmd pre code{all:unset;font:inherit}
+.cmd small{display:block;color:var(--quiet);font-size:13.5px;margin-bottom:5px}
+.cmd button{position:absolute;right:8px;bottom:8px;font:500 13px var(--sans);color:#e8ecf2;background:#2d3644;border:0;border-radius:7px;padding:5px 11px;cursor:pointer}
+.cmd button:hover{background:#3b4657}
+
+/* figures */
+figure{margin:22px 0 26px}
+.shot{position:relative;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--navy);line-height:0}
+.shot img{width:100%;display:block}
+.crop img{object-fit:cover;object-position:top}
+figcaption{font-size:14.5px;color:var(--quiet);margin-top:9px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,3.5%,30px);aspect-ratio:1;border-radius:50%;background:var(--lemon);color:#1a2230;font:800 clamp(11px,1.5vw,15px)/1 var(--sans);display:grid;place-items:center;box-shadow:0 0 0 3px #10151dcc}
+.legend{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;counter-reset:l}
+.legend li{counter-increment:l;display:grid;align-content:start;grid-template-columns:30px 1fr;gap:0 12px;margin:0;line-height:1.65;font-size:15.5px}
+.legend li::before{content:counter(l);width:26px;height:26px;border-radius:50%;background:var(--lemon);color:#1a2230;font-weight:800;font-size:14px;display:grid;place-items:center;grid-row:span 2}
+.legend b{display:block}
+.legend span{color:var(--quiet);grid-column:2}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair figure{margin:14px 0 20px}
+
+/* tables, notes, steps */
+.table{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--quiet);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:700;min-width:8.5em}
+.note{background:var(--soft);border-radius:11px;padding:15px 20px;margin:18px 0 24px}
+.note.warn{background:var(--warn-bg)}
+.note p{margin:0}
+.note p+p{margin-top:6px}
+.note.warn b:first-child{color:var(--warn)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0 22px;max-width:none}
+.steps>li{counter-increment:s;position:relative;padding:0 0 18px 48px;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:29px;height:29px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14.5px;line-height:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:36px;bottom:3px;width:1.5px;background:var(--line)}
+.steps p{margin-bottom:6px}
+.pill{display:inline-block;border-radius:99px;padding:1px 12px;font-size:14.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--good-bg);color:var(--good)} .pill.no{background:var(--warn-bg);color:var(--warn)}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--quiet);font-size:14.5px}
+
+@media screen and (max-width:900px){
+  .cover-in{grid-template-columns:1fr;padding:40px 20px;gap:28px}
+  .cover .meta{margin:20px 0 0} .cover img{border-radius:7px}
+  .wrap{display:block;padding:0 20px} .toc{padding-top:30px} .toc nav{position:static}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 18px}
+  section>h2{font-size:26px;gap:14px} .legend,.pair{grid-template-columns:1fr}
+  .pin{width:max(13px,3.4%);font-size:clamp(8px,1.7vw,14px);box-shadow:0 0 0 1px #10151dcc}
+  .cmd button{position:static;margin-top:6px;color:var(--ink);background:var(--soft)} .cmd button:hover{background:var(--line)}
+}
+
+@page{size:A4;margin:19mm 18mm 20mm;
+  @bottom-left{content:"Lemonade Manager 使用手冊";font:8.5pt "Noto Sans TC","Microsoft JhengHei";color:#566173}
+  @bottom-right{content:counter(page);font:700 9pt "Noto Sans TC","Microsoft JhengHei";color:#1a2230}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.3pt;line-height:1.68}
+  a{color:inherit;text-decoration-color:#9aa5b5}
+  .cover{page:cover;height:297mm;break-after:page;position:relative}
+  .cover-in{display:block;padding:36mm 22mm 0}
+  .cover h1{font-size:43pt;margin:11mm 0 5mm} .cover p{font-size:13pt} .cover .meta{margin:8mm 0 0;font-size:10pt}
+  .cover img{position:absolute;left:15mm;top:150mm;width:180mm;border-radius:3mm;box-shadow:none;border:.3mm solid #566277}
+  .wrap{display:block;max-width:none;padding:0}
+  .toc{padding:0;break-after:page} .toc nav{position:static}
+  .toc h2{font-size:23pt;font-weight:800;color:var(--ink);margin:0 0 9mm}
+  .toc a{font-size:12pt;padding:3.1mm 0;border-bottom:.3mm solid var(--line);color:var(--ink)}
+  .toc a.on span{box-shadow:none} .toc a span{flex:1} .toc i{display:inline;font-style:normal;font-weight:700}
+  main{padding:0}
+  section{break-before:page;margin:0;padding:0} section:first-child{break-before:auto}
+  section>h2{font-size:22pt} section>h2::before{min-width:12mm;height:12mm;font-size:17pt;border-radius:2.6mm}
+  h3{font-size:13.2pt;margin:5.6mm 0 1.6mm} .lead{font-size:11.8pt}
+  h2,h3{break-after:avoid} figure,.note,.cmd,tr,.steps>li,.legend li{break-inside:avoid}
+  .cmd button{display:none} .cmd pre{font-size:8.8pt;padding:3mm 4mm}
+  .cmd small,figcaption,.legend li,table{font-size:9.6pt} th{font-size:9pt} .pill{font-size:9pt}
+  .legend{gap:3mm 9mm} .pin{width:6mm;font-size:9pt;box-shadow:0 0 0 .7mm #10151dcc}
+  .table{overflow:visible} thead{display:table-header-group}
+  p{orphans:3;widows:3;margin-bottom:2.4mm;max-width:none} ul{max-width:none} footer{font-size:9pt;padding-top:3mm}
+  section>h2{margin-bottom:4mm} figure{margin:4mm 0} .small{width:60%} .pair figure{margin:2mm 0} .pair{max-width:88%}
+  .cmd{margin:1.6mm 0 3.2mm} .note{padding:3mm 5mm;margin:3.5mm 0 4mm} .table{margin:2mm 0 4mm}
+  th,td{padding-top:1.9mm;padding-bottom:1.9mm} li{margin:.6mm 0} ul{margin-bottom:3mm}
+  .steps{margin:3mm 0} .steps>li{padding-bottom:3mm;margin:0} .steps>li::before{top:-.9mm;width:7.2mm;height:7.2mm}
+  .steps>li:not(:last-child)::after{left:3.5mm;top:7.2mm;bottom:1.6mm} .steps p{margin-bottom:1mm}
+}
+</style>
+</head>
+<body>
+<header class="cover"><div class="cover-in">
+  <div>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a2230" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 13a9 9 0 0 1 12 0"/><circle cx="12" cy="17.6" r="1.6" fill="#1a2230" stroke="none"/></svg></div>
+    <h1>Lemonade Manager<span>使用手冊</span></h1>
+    <p>尋找區域網路中的 Lemonade 伺服器，在一個畫面看清楚每台的狀態。</p>
+    <p class="meta">適用版本 0.1.1，Windows 與 Linux<br>2026 年 12 月 27 日</p>
+  </div>
+  <img src="{{dashboard}}" alt="">
+</div></header>
+
+<div class="wrap">
+<aside class="toc"><nav aria-label="目錄"><h2>目錄</h2><ol>{{toc}}</ol></nav></aside>
+<main>
+
+<section id="about"><h2>認識 Lemonade Manager</h2>
+<p class="lead">Lemonade 是在自己的電腦上執行 AI 模型的伺服器。Lemonade Manager 會自動找出同一個網路裡的 Lemonade，並顯示它們的狀態。</p>
+<h3>可以做什麼</h3>
+<ul>
+<li>自動列出區域網路中的伺服器，不用自己記 IP 位址。</li>
+<li>查看 CPU、記憶體、GPU 和 NPU 用量。</li>
+<li>查看生成速度、首字延遲，以及目前載入的模型。</li>
+<li>複製 API 網址，貼到其他 AI 程式使用。</li>
+<li>連線到有 API 金鑰保護的伺服器。</li>
+</ul>
+<h3>目前不能做什麼</h3>
+<p>這個版本只能監看，不能載入或卸載模型，也不能啟動、停止或重新啟動伺服器。要管理模型，請按<span class="ui">「開啟網頁介面」</span>，使用 Lemonade 自己的網頁。</p>
+<h3>系統需求</h3>
+<div class="table"><table><thead><tr><th>項目</th><th>需求</th></tr></thead><tbody>
+<tr><td>Windows</td><td>Windows 10 或 11，64 位元</td></tr>
+<tr><td>Linux</td><td>x86-64，glibc 2.34 以上，並安裝 SDL2</td></tr>
+<tr><td>網路</td><td>和 Lemonade 伺服器在同一個網段</td></tr>
+</tbody></table></div>
+<p>執行 Lemonade Manager 的電腦不需要安裝 Lemonade，也不需要好的顯示卡。目前在 Windows 10 和 WSL 的 Ubuntu 26.04 上測試過。</p>
+</section>
+
+<section id="install"><h2>安裝</h2>
+<p>從 <a href="https://github.com/marktsai0316/lemonade-manager/releases/latest">GitHub Releases</a> 下載壓縮檔，解壓縮後就能執行，不需要安裝程式。</p>
+<h3>Windows</h3>
+<ol class="steps">
+<li><p>下載檔名結尾是 <code>windows-x64.zip</code> 的檔案。</p></li>
+<li><p>在檔案上按右鍵，選擇<span class="ui">「解壓縮全部」</span>。</p></li>
+<li><p>開啟解壓縮後的資料夾，執行 <code>lemonade_manager.exe</code>。</p></li>
+</ol>
+<div class="note"><p><b>出現 Windows 警告時</b></p><p>程式沒有數位簽章，第一次執行可能會被 SmartScreen 擋下。先確認檔案來自上面的下載頁，再按「其他資訊」和「仍要執行」。</p></div>
+<h3>Linux</h3>
+<p>以 Ubuntu 為例，先安裝 SDL2 和中文字型：</p>
+<div class="cmd"><pre><code>sudo apt install libsdl2-2.0-0 fonts-noto-cjk</code></pre></div>
+<p>再解壓縮並執行：</p>
+<div class="cmd"><pre><code>tar xzf lemonade-manager-0.1.1-linux-x64.tar.gz
+./lemonade-manager-0.1.1-linux-x64/lemonade_manager</code></pre></div>
+<p>沒有中文字型時，介面會改用英文。</p>
+<h3>核對下載檔案（選用）</h3>
+<p>想確認檔案完整，可以計算 SHA-256，再和下載頁的 <code>SHA256SUMS.txt</code> 比對。</p>
+<div class="cmd"><small>Windows PowerShell</small><pre><code>Get-FileHash .\lemonade-manager-0.1.1-windows-x64.zip</code></pre></div>
+<h3>移除</h3>
+<p>刪除解壓縮的資料夾即可。如果儲存過 API 金鑰，請先在程式裡按<span class="ui">「清除」</span>，見<a href="#key">第 6 章</a>。</p>
+</section>
+
+<section id="start"><h2>第一次使用</h2>
+<ol class="steps">
+<li><p><b>開啟程式</b></p><p>視窗左上角顯示「正在接收 UDP 13305 廣播」，表示正在尋找伺服器。</p></li>
+<li><p><b>允許網路存取</b></p><p>如果 Windows 防火牆詢問是否允許，請只勾選<span class="ui">「私人網路」</span>。</p></li>
+<li><p><b>等待幾秒</b></p><p>伺服器每 2 秒廣播一次，找到後會自動出現在左側清單。程式會選取一台連得上的伺服器，本機的優先。</p></li>
+<li><p><b>查看儀表板</b></p><p>點選左側的伺服器，右側就會顯示它的狀態，約每 2 秒更新一次。</p></li>
+</ol>
+<div class="note"><p><b>沒有看到伺服器？</b></p><p>其他電腦上的 Lemonade 預設只允許本機連線，要先在那台電腦開放，請看<a href="#remote">第 7 章</a>。其他原因請看<a href="#trouble">第 8 章</a>。</p></div>
+</section>
+
+<section id="tour"><h2>畫面導覽</h2>
+<p>左側是伺服器清單，右側是所選伺服器的儀表板。</p>
+<figure><div class="shot"><img src="{{dashboard}}" alt="儀表板全圖，標示九個區域">
+<span class="pin" style="left:21.4%;top:12.9%">1</span><span class="pin" style="left:21.8%;top:17.9%">2</span><span class="pin" style="left:12.9%;top:76%">3</span><span class="pin" style="left:75%;top:11.7%">4</span><span class="pin" style="left:41.2%;top:18.9%">5</span><span class="pin" style="left:41.2%;top:41.7%">6</span><span class="pin" style="left:32.5%;top:61%">7</span><span class="pin" style="left:96.8%;top:55.8%">8</span><span class="pin" style="left:96.8%;top:79.7%">9</span></div>
+<figcaption>畫面中的伺服器是測試用的模擬資料。</figcaption></figure>
+<ol class="legend">
+<li><b>搜尋</b><span>輸入部分名稱或位址，清單會立即篩選。</span></li>
+<li><b>狀態篩選</b><span>只看可連線或無法連線的伺服器，數字是各自的台數。</span></li>
+<li><b>伺服器清單</b><span>顯示名稱、位址和連線狀態，點選後查看儀表板。</span></li>
+<li><b>複製與開啟</b><span>複製 API 網址，或在瀏覽器開啟 Lemonade 的網頁。</span></li>
+<li><b>用量</b><span>CPU、記憶體、GPU 和 NPU 的使用率。</span></li>
+<li><b>推論與硬碟</b><span>生成速度、首字延遲、請求數和模型硬碟的剩餘空間。</span></li>
+<li><b>走勢圖</b><span>最近 2 分鐘的 CPU 和 GPU 使用率。</span></li>
+<li><b>已載入的模型</b><span>模型名稱、類型、使用的裝置，以及是否忙碌。</span></li>
+<li><b>伺服器資訊</b><span>硬體、作業系統、API 網址和金鑰狀態。</span></li>
+</ol>
+<h3>連線狀態</h3>
+<div class="table"><table><thead><tr><th>狀態</th><th>意思</th></tr></thead><tbody>
+<tr><td><span class="pill ok">可連線</span></td><td>連得到伺服器。如果有設定金鑰，仍要輸入金鑰才能看到資料。</td></tr>
+<tr><td><span class="pill no">無法連線</span></td><td>收得到廣播但連不上，通常是伺服器只允許本機連線，或被防火牆擋住。</td></tr>
+</tbody></table></div>
+<p>伺服器超過 10 秒沒有廣播，就會從清單移除；恢復後會自動再出現。</p>
+<h3>深色與淺色模式</h3>
+<p>按右上角的按鈕切換。預設是深色模式，重新開啟程式後會恢復預設。</p>
+<figure class="small"><div class="shot"><img src="{{light}}" alt="淺色模式的儀表板"></div><figcaption>淺色模式</figcaption></figure>
+<h3>較小的視窗</h3>
+<p>視窗較窄時，清單和儀表板會分開顯示。按儀表板左上角的返回鍵，就能回到清單。</p>
+<div class="pair">
+<figure><div class="shot"><img src="{{narrow-list}}" alt="窄視窗的伺服器清單"></div><figcaption>伺服器清單</figcaption></figure>
+<figure><div class="shot"><img src="{{narrow}}" alt="窄視窗的儀表板，左上角有返回鍵"></div><figcaption>儀表板</figcaption></figure>
+</div>
+</section>
+
+<section id="read"><h2>看懂儀表板</h2>
+<div class="table"><table><thead><tr><th>項目</th><th>意思</th><th>怎麼看</th></tr></thead><tbody>
+<tr><td>CPU</td><td>整台電腦的處理器使用率</td><td>模型用 CPU 執行時會升高</td></tr>
+<tr><td>記憶體</td><td>已使用和全部的容量</td><td>接近上限時，可能無法再載入大型模型</td></tr>
+<tr><td>GPU</td><td>顯示卡使用率和已用的記憶體</td><td>生成時偏高是正常的</td></tr>
+<tr><td>NPU</td><td>AI 加速器的使用率</td><td>只有支援 NPU 的電腦才有數值</td></tr>
+<tr><td>生成速度</td><td>最近一次請求每秒產生的 token 數</td><td>越高越快</td></tr>
+<tr><td>首字延遲</td><td>最近一次請求等到第一個字的秒數</td><td>越低越好；剛載入模型時會較長</td></tr>
+<tr><td>請求數</td><td>伺服器啟動後處理的請求總數</td><td>有請求正在處理時，會另外標示</td></tr>
+<tr><td>模型硬碟</td><td>存放模型的硬碟剩餘空間</td><td>下載大型模型前先確認</td></tr>
+</tbody></table></div>
+<h3>橘色代表什麼</h3>
+<p>使用率達到 90% 時，量表會變成橘色。短時間偏高很正常，如果一直維持橘色而且回應變慢，再考慮改用較小的模型。</p>
+<h3>為什麼顯示「-」</h3>
+<ul>
+<li><b>伺服器未回報</b>：Lemonade 偵測不到這項硬體，或沒有提供數值。</li>
+<li><b>生成速度和首字延遲</b>：伺服器啟動後還沒有處理過請求。</li>
+</ul>
+<h3>把伺服器用在其他程式</h3>
+<ol class="steps">
+<li><p>按<span class="ui">「複製 API 網址」</span>，會得到類似 <code>http://192.168.1.10:13305/v1</code> 的網址。</p></li>
+<li><p>在支援 OpenAI API 的程式中，貼到「Base URL」之類的欄位。</p></li>
+<li><p>伺服器有設定金鑰時，也要在該程式填入同一組金鑰。</p></li>
+</ol>
+</section>
+
+<section id="key"><h2>使用 API 金鑰</h2>
+<p>伺服器設定了 <code>LEMONADE_API_KEY</code> 時，要輸入同一組金鑰才能看到資料。金鑰由管理那台伺服器的人提供，程式無法自動取得。</p>
+<h3>輸入金鑰</h3>
+<ol class="steps">
+<li><p>選取伺服器，先確認畫面上的<b>位址</b>是正確的主機。</p></li>
+<li><p>按<span class="ui">「貼上」</span>，或在輸入框按 <kbd>Ctrl</kbd> + <kbd>V</kbd>。</p></li>
+<li><p>需要下次自動使用時，勾選<span class="ui">「記住金鑰」</span>（僅 Windows）。</p></li>
+<li><p>按<span class="ui">「連線」</span>或 <kbd>Enter</kbd>。</p></li>
+</ol>
+<figure class="small"><div class="shot crop"><img src="{{key-empty}}" style="aspect-ratio:1280/481" alt="要求輸入 API 金鑰的畫面"></div><figcaption>金鑰錯誤時會顯示「伺服器不接受這組金鑰」，也不會儲存。</figcaption></figure>
+<h3>金鑰存在哪裡</h3>
+<div class="table"><table><thead><tr><th>選擇</th><th>保存位置</th><th>何時清除</th></tr></thead><tbody>
+<tr><td>沒有勾選</td><td>只在記憶體</td><td>選擇其他伺服器、伺服器離線或關閉程式時</td></tr>
+<tr><td>勾選「記住金鑰」</td><td>Windows 認證管理員，由 Windows 加密</td><td>按「清除」時</td></tr>
+</tbody></table></div>
+<p>已儲存的金鑰只會在伺服器要求時送出，而且位址和名稱都要與儲存時相同。如果名稱不同，程式會提醒你，不會自動送出。</p>
+<h3>清除金鑰</h3>
+<p>在<span class="ui">「伺服器資訊」</span>的 API 金鑰旁按<span class="ui">「清除」</span>。也可以開啟 Windows 的認證管理員，在「Windows 認證」中刪除名稱以 <code>LemonadeManager:</code> 開頭的項目。</p>
+<div class="note warn"><p><b>保護你的金鑰</b></p><p>連線使用未加密的 HTTP，而且其他裝置可以冒用伺服器的名稱和位址。請只在信任的網路輸入金鑰，也不要把金鑰貼到聊天或截圖中。</p></div>
+</section>
+
+<section id="remote"><h2>監看其他電腦</h2>
+<p>Lemonade 預設只允許本機連線。要從另一台電腦監看，請在<b>執行 Lemonade 的那台電腦</b>完成以下設定。這裡以 Windows 為例。</p>
+<div class="note warn"><p><b>開放前先設定金鑰</b></p><p>沒有金鑰時，同一個網路的任何人都能使用和管理這台伺服器。也不要直接開放到網際網路；要在外面使用時，建議透過 VPN 連回來。</p></div>
+<ol class="steps">
+<li><p><b>產生並設定金鑰。</b>用系統管理員身分開啟 PowerShell，執行：</p>
+<div class="cmd"><pre><code>[Environment]::SetEnvironmentVariable("LEMONADE_API_KEY", [guid]::NewGuid().ToString("N"), "Machine")</code></pre></div></li>
+<li><p><b>重新啟動 Lemonade。</b>結束程式後，再從開始功能表開啟。如果金鑰沒有生效，請重新開機。</p></li>
+<li><p><b>允許區域網路連線。</b>開啟新的 PowerShell 視窗，執行：</p>
+<div class="cmd"><pre><code>lemonade config set host=0.0.0.0</code></pre></div></li>
+<li><p><b>開放防火牆。</b>用系統管理員身分執行，只允許私人網路中同網段的裝置：</p>
+<div class="cmd"><pre><code>New-NetFirewallRule -DisplayName "Lemonade LAN" -Direction Inbound -Protocol TCP -LocalPort 13305 -Action Allow -Profile Private -RemoteAddress LocalSubnet</code></pre></div></li>
+<li><p><b>取得金鑰。</b>執行下面的指令，再把金鑰輸入 Lemonade Manager：</p>
+<div class="cmd"><pre><code>[Environment]::GetEnvironmentVariable("LEMONADE_API_KEY", "Machine")</code></pre></div></li>
+</ol>
+<p>完成後，Lemonade Manager 中的狀態會變成<span class="pill ok">可連線</span>。Linux 主機的設定和更多說明，請看<a href="https://github.com/marktsai0316/lemonlearn/blob/main/lemonade-學習手冊.md">Lemonade 學習手冊</a>。</p>
+<h3>恢復成只限本機</h3>
+<div class="cmd"><pre><code>lemonade config set host=localhost</code></pre></div>
+<p>再用系統管理員身分移除防火牆規則：</p>
+<div class="cmd"><pre><code>Remove-NetFirewallRule -DisplayName "Lemonade LAN"</code></pre></div>
+</section>
+
+<section id="trouble"><h2>疑難排解</h2>
+<h3>清單中沒有伺服器</h3>
+<ul>
+<li>確認那台電腦的 Lemonade 正在執行，而且沒有關閉廣播（<code>broadcast=false</code>）。</li>
+<li>確認兩台電腦在同一個網段。廣播無法跨越不同網段、VLAN，通常也無法通過 VPN。</li>
+<li>在執行 Lemonade Manager 的電腦上，允許 UDP 13305 傳入。用系統管理員身分執行：</li>
+</ul>
+<div class="cmd"><pre><code>New-NetFirewallRule -DisplayName "Lemonade Manager" -Direction Inbound -Protocol UDP -LocalPort 13305 -Action Allow -Profile Private -RemoteAddress LocalSubnet</code></pre></div>
+<ul>
+<li>訪客 Wi-Fi 通常會隔離裝置，請改用一般的網路。</li>
+<li>WSL 2 預設收不到區域網路上其他電腦的廣播，請改用 Windows 版。</li>
+</ul>
+<h3>顯示「無法連線」</h3>
+<figure class="small"><div class="shot crop"><img src="{{offline}}" style="aspect-ratio:1280/556" alt="無法連線的伺服器"></div></figure>
+<p>伺服器有在廣播，但連不進去。請在那台電腦完成<a href="#remote">第 7 章</a>的步驟 3 和 4。</p>
+<h3>其他訊息</h3>
+<div class="table"><table><thead><tr><th>畫面訊息</th><th>處理方式</th></tr></thead><tbody>
+<tr><td>伺服器不接受這組金鑰</td><td>重新複製完整的金鑰。剛更換過金鑰時，要重新啟動 Lemonade 才會生效。</td></tr>
+<tr><td>伺服器不再接受已儲存的金鑰</td><td>金鑰可能已更換，請輸入新的金鑰。</td></tr>
+<tr><td>已儲存的金鑰屬於其他名稱的伺服器</td><td>這個位址現在是另一台電腦，或電腦改過名稱。確認無誤後再重新輸入。</td></tr>
+<tr><td>剪貼簿沒有可用的文字</td><td>先複製金鑰，再按「貼上」。</td></tr>
+<tr><td>無法讀取伺服器資訊，正在重試</td><td>稍等幾秒。如果持續出現，請確認 Lemonade 是否正常執行。</td></tr>
+<tr><td>無法搜尋伺服器</td><td>UDP 13305 可能被其他程式占用。關閉其他掃描工具後，再重新開啟程式。</td></tr>
+</tbody></table></div>
+<h3>Linux 顯示英文或方框</h3>
+<p>系統缺少中文字型。安裝後重新開啟程式：</p>
+<div class="cmd"><pre><code>sudo apt install fonts-noto-cjk</code></pre></div>
+<h3>回報問題</h3>
+<p>到 <a href="https://github.com/marktsai0316/lemonade-manager/issues">GitHub Issues</a> 說明作業系統、版本和操作步驟。附上截圖前，請先遮住電腦名稱和 IP 位址。</p>
+</section>
+
+<section id="ref"><h2>快速參考</h2>
+<h3>按鍵</h3>
+<div class="table"><table><thead><tr><th>按鍵</th><th>功能</th></tr></thead><tbody>
+<tr><td><kbd>Tab</kbd></td><td>移到下一個按鈕或輸入框。清單只能用滑鼠點選。</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>在輸入框貼上文字</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>送出金鑰</td></tr>
+</tbody></table></div>
+<h3>網路</h3>
+<div class="table"><table><thead><tr><th>用途</th><th>連接埠</th><th>說明</th></tr></thead><tbody>
+<tr><td>尋找伺服器</td><td>UDP 13305</td><td>只接收廣播，不會主動掃描網路</td></tr>
+<tr><td>讀取狀態</td><td>TCP 13305</td><td>Lemonade 的預設值；伺服器改過時會自動使用新的連接埠</td></tr>
+</tbody></table></div>
+<h3>更新頻率</h3>
+<div class="table"><table><thead><tr><th>項目</th><th>頻率</th></tr></thead><tbody>
+<tr><td>儀表板數值</td><td>約每 2 秒，只讀取所選的伺服器</td></tr>
+<tr><td>連線狀態</td><td>約每 5 秒</td></tr>
+<tr><td>硬體與硬碟資訊</td><td>約每分鐘</td></tr>
+</tbody></table></div>
+<h3>文字模式</h3>
+<p>壓縮檔中的 <code>scan_cli</code> 可以在終端機列出伺服器，適合沒有桌面的電腦。後面的數字是掃描秒數，不填就是 6 秒：</p>
+<div class="pair">
+<div class="cmd"><small>Windows</small><pre><code>.\scan_cli.exe 10</code></pre></div>
+<div class="cmd"><small>Linux</small><pre><code>./scan_cli 10</code></pre></div>
+</div>
+<h3>授權</h3>
+<p>Lemonade Manager 採用 MIT 授權。第三方元件的授權全文和元件清單，請看壓縮檔中的 <code>THIRD-PARTY-NOTICES.txt</code> 和 <code>sbom.cdx.json</code>。這是獨立製作的工具，並非 Lemonade 官方產品。</p>
+<footer>原始碼與最新版本：<a href="https://github.com/marktsai0316/lemonade-manager">github.com/marktsai0316/lemonade-manager</a></footer>
+</section>
+</main></div>
+<script>
+document.querySelectorAll('.cmd').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='複製';
+ b.onclick=async()=>{const code=c.querySelector('code');try{await navigator.clipboard.writeText(code.textContent);b.textContent='已複製'}
+  catch{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取'}
+  setTimeout(()=>b.textContent='複製',1800)};c.append(b)});
+const links=[...document.querySelectorAll('.toc a')],secs=[...document.querySelectorAll('section')];
+const spy=()=>{let i=secs.findLastIndex(s=>s.getBoundingClientRect().top<160);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=secs.length-1;
+ links.forEach((a,n)=>a.classList.toggle('on',n===i))};addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body></html>

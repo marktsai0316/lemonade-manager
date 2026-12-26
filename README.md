@@ -6,6 +6,10 @@
 
 *畫面使用測試用的模擬伺服器。*
 
+## 使用手冊
+
+[PDF 版](docs/lemonade-manager-manual.pdf)可直接在 GitHub 閱讀；HTML 版（`docs/lemonade-manager-manual.html`）下載後用瀏覽器開啟，不需要網路。
+
 ## 下載
 
 從 [Releases](https://github.com/marktsai0316/lemonade-manager/releases) 下載，解壓縮後就能執行，不需要安裝。
@@ -147,7 +151,8 @@ python tools/fake_servers.py
 | `tests/` | 解析、連線與金鑰測試 |
 | `sbom.cdx.json.in` | SBOM 範本 |
 | `THIRD-PARTY-NOTICES.txt` | 第三方元件的授權全文 |
-| `docs/dashboard.png` | README 的畫面截圖 |
+| `docs/dashboard.png` | README 和手冊的畫面截圖 |
+| `docs/manual/` | 使用手冊的原稿和圖片，修改後執行 `python tools/build_manual.py` 產生 HTML 和 PDF |
 
 ## 授權
 
