@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(lemonade_manager VERSION 0.1.0 LANGUAGES C CXX)
+project(lemonade_manager VERSION 0.1.1 LANGUAGES C CXX)
 
 option(BUILD_GUI "Build the LVGL window (downloads LVGL)" ON)
 

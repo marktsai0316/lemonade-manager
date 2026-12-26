@@ -790,7 +790,7 @@ static void show_info(const server_t *server)
 
 static void show_board(const server_t *server, uint64_t now)
 {
-    char value[96];
+    char value[128];
     set_hidden(sidebar.root, narrow && server != NULL);
     set_hidden(board.root, narrow && server == NULL);
     /* the dashboard has its own space for the scrollbar */

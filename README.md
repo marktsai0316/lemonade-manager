@@ -8,7 +8,14 @@
 
 ## 下載
 
-Windows 10/11（64 位元）可從 [Releases](https://github.com/marktsai0316/lemonade-manager/releases) 下載，解壓縮後執行 `lemonade_manager.exe`，不需要安裝。程式沒有數位簽章，第一次執行時 Windows 可能會顯示警告。Linux 請自行編譯。
+從 [Releases](https://github.com/marktsai0316/lemonade-manager/releases) 下載，解壓縮後就能執行，不需要安裝。
+
+- **Windows 10/11（64 位元）**：執行 `lemonade_manager.exe`。程式沒有數位簽章，第一次執行時 Windows 可能會顯示警告。
+- **Linux（x86-64，glibc 2.34 以上）**：先安裝 SDL2，再執行 `./lemonade_manager`。顯示中文需要中文字型。以 Ubuntu 為例：
+
+```bash
+sudo apt install libsdl2-2.0-0 fonts-noto-cjk
+```
 
 ## 介面
 
@@ -76,6 +83,12 @@ ctest --test-dir build
 ./build/lemonade_manager
 ```
 
+中文介面需要中文字型，沒有的話會顯示英文，中文的伺服器名稱也會變成方框：
+
+```bash
+sudo apt install fonts-noto-cjk
+```
+
 也可以直接執行 `./build-linux.sh`，它會編譯、測試並產生 SBOM，輸出放在 `~/.cache/lemonade-manager/build`。
 
 第一次設定會下載約 112 MB 的 LVGL 原始碼，並檢查 SHA-256。
@@ -111,7 +124,7 @@ python tools/fake_servers.py
 
 ## 限制
 
-- Linux 版尚未實際編譯和測試；目前只在 Windows 10 上驗證過。
+- 只在 Windows 10 和 WSL 的 Ubuntu 26.04 上測試過，尚未在一般的 Linux 桌面或其他發行版驗證。
 - 找不到其他網段或 VLAN 的伺服器，也找不到關閉廣播（`broadcast=false`）的伺服器。
 - 接收端的防火牆要允許 UDP 13305 傳入。
 - WSL2 預設使用 NAT，通常收不到區域網路上其他電腦的廣播。
